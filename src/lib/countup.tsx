@@ -24,6 +24,11 @@ export function CountUp({
       (entries) => {
         if (!entries[0].isIntersecting || started.current) return
         started.current = true
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          setVal(to)
+          obs.disconnect()
+          return
+        }
         const t0 = performance.now()
         const tick = (now: number) => {
           const p = Math.min((now - t0) / duration, 1)

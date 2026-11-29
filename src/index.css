@@ -692,3 +692,38 @@ h1 {
 [data-theme="light"] .bg-neon {
   color: #ffffff;
 }
+/* Hero water bubbles */
+.bubble {
+  position: absolute;
+  bottom: -40px;
+  border-radius: 9999px;
+  border: 1px solid rgba(170, 240, 255, 0.55);
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.55), rgba(31, 224, 255, 0.08) 60%);
+  box-shadow: 0 0 8px rgba(31, 224, 255, 0.25);
+  opacity: 0;
+  animation-name: bubble-rise;
+  animation-timing-function: ease-in;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+@keyframes bubble-rise {
+  0% {
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(var(--sway), -45vh) scale(1);
+  }
+  100% {
+    transform: translate(calc(var(--sway) * -0.6), -105vh) scale(1.1);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubbles {
+    display: none;
+  }
+}

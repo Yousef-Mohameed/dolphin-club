@@ -5,9 +5,9 @@ import { LuClock, LuUsers, LuGraduationCap, LuChevronDown } from 'react-icons/lu
 import Waves from './Waves'
 import RippleLayer from './RippleLayer'
 import { openWaForm } from '../lib/waForm'
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
-import CuteDolphin from './CuteDolphin'
+import { useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion, useMotionValue, useSpring } from 'motion/react'
+import Bubbles from './Bubbles'
 import { CLUB } from '../config'
 
 const trustIcons = [LuClock, LuUsers, LuGraduationCap] as const
@@ -50,12 +50,16 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -90])
   const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
   const wavesY = useTransform(scrollYProgress, [0, 1], [0, 50])
-  // The dolphin leaps across in an arc while scrolling.
-  const dX = useTransform(scrollYProgress, [0.05, 0.9], ['-15vw', '105vw'])
-  const dY = useTransform(scrollYProgress, [0.05, 0.3, 0.5, 0.7, 0.9], [90, -40, -150, -40, 90])
-  const dRot = useTransform(scrollYProgress, [0.05, 0.3, 0.5, 0.7, 0.9], [-40, -25, 0, 25, 40])
-  const dOpacity = useTransform(scrollYProgress, [0, 0.06, 0.85, 0.95], [0, 1, 1, 0])
   const on = !reduce
+  // The waves drift sideways following the mouse (desktop with a real mouse only).
+  const mouse = useMotionValue(0)
+  const waveX = useSpring(mouse, { stiffness: 50, damping: 18 })
+  useEffect(() => {
+    if (reduce || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+    const move = (e: PointerEvent) => mouse.set((0.5 - e.clientX / window.innerWidth) * 70)
+    window.addEventListener('pointermove', move, { passive: true })
+    return () => window.removeEventListener('pointermove', move)
+  }, [reduce, mouse])
 
   return (
     <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden">
@@ -123,12 +127,6 @@ export default function Hero() {
         </div>
       </motion.div>
 
-      {on && (
-        <motion.div aria-hidden="true" className="pointer-events-none absolute bottom-40 left-0 z-20" style={{ x: dX, y: dY, rotate: dRot, opacity: dOpacity }}>
-          <CuteDolphin size={84} />
-        </motion.div>
-      )}
-
       {/* scroll cue */}
       <a
         href="#programs"
@@ -138,8 +136,9 @@ export default function Hero() {
         <LuChevronDown size={30} />
       </a>
 
+      {on && <Bubbles />}
       <RippleLayer />
-      <motion.div className="absolute inset-x-0 bottom-0" style={on ? { y: wavesY } : undefined}>
+      <motion.div className="absolute -inset-x-10 bottom-0" style={on ? { y: wavesY, x: waveX } : undefined}>
         <Waves height={130} />
       </motion.div>
     </section>

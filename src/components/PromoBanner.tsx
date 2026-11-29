@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { FaWhatsapp } from 'react-icons/fa'
 import { LuSparkles } from 'react-icons/lu'
+import { CountUp } from '../lib/countup'
 import { PROMO } from '../config'
 import { Reveal } from '../lib/reveal'
 import { waLink } from '../lib/wa'
@@ -21,7 +22,7 @@ export default function PromoBanner() {
                 dir="ltr"
                 className="text-gradient font-heading text-7xl font-black leading-none md:text-8xl"
               >
-                {PROMO.discount}%
+                <CountUp to={PROMO.discount} />%
               </span>
               <div>
                 <p className="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-neon/10 px-3 py-1 text-sm font-bold text-neon">
