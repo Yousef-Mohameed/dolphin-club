@@ -1,52 +1,113 @@
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FaWhatsapp } from 'react-icons/fa'
-import { LuSparkles } from 'react-icons/lu'
+import { LuSparkles, LuX as X } from 'react-icons/lu'
 import { PROMO } from '../config'
-import { Reveal } from '../lib/reveal'
-import { waLink } from '../lib/wa'
+import { openWaForm } from '../lib/waForm'
 
-export default function PromoBanner() {
-  const { i18n } = useTranslation()
+const SEEN_KEY = 'promo-popup-seen'
+
+function wasSeen(): boolean {
+  try {
+    return sessionStorage.getItem(SEEN_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function markSeen() {
+  try {
+    sessionStorage.setItem(SEEN_KEY, '1')
+  } catch {
+    // storage unavailable; ignore
+  }
+}
+
+export default function PromoPopup() {
+  const { t, i18n } = useTranslation()
   const lang = i18n.language === 'ar' ? 'ar' : 'en'
+  const [open, setOpen] = useState(false)
+  const closeRef = useRef<HTMLButtonElement>(null)
+
+  // show once per browser session, shortly after the page opens
+  useEffect(() => {
+    if (wasSeen()) return
+    const id = setTimeout(() => {
+      markSeen()
+      setOpen(true)
+    }, 700)
+    return () => clearTimeout(id)
+  }, [])
+
+  // Esc to close, lock page scroll, focus the close button
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    closeRef.current?.focus()
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [open])
+
+  if (!open) return null
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-10">
-      <Reveal>
-        <div className="sweep relative overflow-hidden rounded-3xl border border-neon/50 bg-gradient-to-br from-neon/15 via-card to-card p-8 shadow-[0_0_40px_rgba(31,224,255,0.15)] md:p-10">
-          <span aria-hidden="true" className="orb -top-16 end-10 size-56 bg-neon/30" />
+    <div
+      className="fixed inset-0 z-[95] flex items-center justify-center bg-navy-1/80 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label={PROMO.title[lang]}
+      onClick={() => setOpen(false)}
+    >
+      <div
+        className="pop-in relative w-full max-w-md overflow-hidden rounded-3xl border border-neon/50 bg-card p-8 text-center shadow-[0_0_60px_rgba(31,224,255,0.25)]"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <span aria-hidden="true" className="orb -top-16 start-1/2 size-48 -translate-x-1/2 bg-neon/30" />
 
-          <div className="relative flex flex-col items-center gap-8 text-center md:flex-row md:justify-between md:text-start">
-            <div className="flex flex-col items-center gap-5 md:flex-row">
-              <span
-                dir="ltr"
-                className="text-gradient font-heading text-7xl font-black leading-none md:text-8xl"
-              >
-                {PROMO.discount}%
-              </span>
-              <div>
-                <p className="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-neon/10 px-3 py-1 text-sm font-bold text-neon">
-                  <LuSparkles size={15} />
-                  {PROMO.badge[lang]}
-                </p>
-                <h2 className="mt-2 font-heading text-2xl font-bold text-glow md:text-3xl">
-                  {PROMO.title[lang]}
-                </h2>
-                <p className="mt-2 max-w-md text-muted">{PROMO.text[lang]}</p>
-              </div>
-            </div>
+        <button
+          ref={closeRef}
+          onClick={() => setOpen(false)}
+          aria-label={t('nav.close')}
+          className="absolute end-4 top-4 text-muted hover:text-text"
+        >
+          <X size={22} />
+        </button>
 
-            <a
-              href={waLink(PROMO.waMsg[lang])}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-neon btn-ripple shrink-0"
-            >
-              <FaWhatsapp size={20} />
-              {PROMO.cta[lang]}
-            </a>
-          </div>
+        <div className="relative">
+          <p className="inline-flex items-center gap-2 rounded-full border border-neon/40 bg-neon/10 px-3 py-1 text-sm font-bold text-neon">
+            <LuSparkles size={15} />
+            {PROMO.badge[lang]}
+          </p>
+
+          <p
+            dir="ltr"
+            className="text-gradient mt-4 font-heading text-8xl font-black leading-none"
+          >
+            {PROMO.discount}%
+          </p>
+
+          <h2 className="mt-3 font-heading text-2xl font-bold text-glow">{PROMO.title[lang]}</h2>
+          <p className="mx-auto mt-2 max-w-xs text-muted">{PROMO.text[lang]}</p>
+
+          <button type="button" onClick={() => { openWaForm(); setOpen(false) }} className="btn-neon btn-ripple mt-6 w-full">
+            <FaWhatsapp size={20} />
+            {PROMO.cta[lang]}
+          </button>
+          <button
+            onClick={() => setOpen(false)}
+            className="mt-3 text-sm font-semibold text-muted hover:text-text"
+          >
+            {PROMO.later[lang]}
+          </button>
         </div>
-      </Reveal>
-    </section>
+      </div>
+    </div>
   )
 }

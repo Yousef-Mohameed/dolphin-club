@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { FaWhatsapp } from 'react-icons/fa'
 import { LuSparkles, LuX as X } from 'react-icons/lu'
 import { PROMO } from '../config'
-import { waLink } from '../lib/wa'
+import { openWaForm } from '../lib/waForm'
 
 const SEEN_KEY = 'promo-popup-seen'
 
@@ -96,16 +96,10 @@ export default function PromoPopup() {
           <h2 className="mt-3 font-heading text-2xl font-bold text-glow">{PROMO.title[lang]}</h2>
           <p className="mx-auto mt-2 max-w-xs text-muted">{PROMO.text[lang]}</p>
 
-          <a
-            href={waLink(PROMO.waMsg[lang])}
-            target="_blank"
-            rel="noreferrer"
-            onClick={() => setOpen(false)}
-            className="btn-neon btn-ripple mt-6 w-full"
-          >
+          <button type="button" onClick={() => { openWaForm(); setOpen(false) }} className="btn-neon btn-ripple mt-6 w-full">
             <FaWhatsapp size={20} />
             {PROMO.cta[lang]}
-          </a>
+          </button>
           <button
             onClick={() => setOpen(false)}
             className="mt-3 text-sm font-semibold text-muted hover:text-text"

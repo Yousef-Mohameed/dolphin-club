@@ -4,7 +4,8 @@ import { FaWhatsapp } from 'react-icons/fa'
 import { LuClock, LuUsers, LuGraduationCap, LuChevronDown } from 'react-icons/lu'
 import Waves from './Waves'
 import RippleLayer from './RippleLayer'
-import { waLink } from '../lib/wa'
+import { openWaForm } from '../lib/waForm'
+import { CLUB } from '../config'
 
 const trustIcons = [LuClock, LuUsers, LuGraduationCap] as const
 
@@ -71,29 +72,35 @@ export default function Hero() {
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{t('hero.subtitle')}</p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <a
-              href={waLink(t('hero.waMsg'))}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-neon btn-ripple"
-            >
+            <button type="button" onClick={openWaForm} className="btn-neon btn-ripple">
               <FaWhatsapp size={20} />
               {t('hero.ctaWhatsapp')}
-            </a>
+            </button>
             <Link to="/programs" className="btn-ghost btn-ripple">
               {t('hero.ctaPrograms')}
             </Link>
           </div>
           <div className="mt-9 flex flex-wrap gap-3">
-            {trustIcons.map((Icon, i) => (
-              <span
-                key={i}
-                className="inline-flex items-center gap-2 rounded-full border border-line/60 bg-card/50 px-4 py-2 text-sm font-semibold text-muted backdrop-blur-md"
-              >
-                <Icon size={16} className="shrink-0 text-neon" />
-                {t(`hero.trust.${i}`)}
-              </span>
-            ))}
+            {trustIcons.map((Icon, i) => {
+              const cls =
+                'inline-flex items-center gap-2 rounded-full border border-line/60 bg-card/50 px-4 py-2 text-sm font-semibold text-muted backdrop-blur-md'
+              const inner = (
+                <>
+                  <Icon size={16} className="shrink-0 text-neon" />
+                  {t(`hero.trust.${i}`)}
+                </>
+              )
+              // The "22K+ followers" chip opens the club's Facebook page.
+              return i === 1 ? (
+                <a key={i} href={CLUB.facebook} target="_blank" rel="noreferrer" className={`${cls} transition hover:border-neon hover:text-neon`}>
+                  {inner}
+                </a>
+              ) : (
+                <span key={i} className={cls}>
+                  {inner}
+                </span>
+              )
+            })}
           </div>
         </div>
       </div>

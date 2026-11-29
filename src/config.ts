@@ -2,9 +2,11 @@
 export const CLUB = {
   name: 'Dolphin',
   // WhatsApp number in international format, digits only (no + or spaces).
-  whatsapp: '201118049015',
-  phoneDisplay: '+20 111 804 9015',
+  whatsapp: '201018389859',
+  phoneDisplay: '+20 10 1838 9859',
   address: { en: 'Off El-Mawqaf St., next to Atrib Youth Center, Benha', ar: 'متفرع من شارع الموقف، بجوار مركز شباب أتريب، بنها' },
+  facebook: 'https://www.facebook.com/dolphinBenha?locale=ar_AR',
+  maps: 'https://maps.app.goo.gl/etoA7GVmn3Y71woo6',
   hours: { en: 'Always open', ar: 'مفتوح دائماً' },
 } as const
 

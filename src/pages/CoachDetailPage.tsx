@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { LuArrowLeft as ArrowLeft, LuBadgeCheck as BadgeCheck } from 'react-icons/lu'
 import { FaWhatsapp as MessageCircle } from 'react-icons/fa'
 import { coaches } from '../data/coaches'
-import { waLink } from '../lib/wa'
+import { openWaForm } from '../lib/waForm'
 import { useSEO } from '../lib/seo'
 import NotFound from './NotFound'
 
@@ -34,15 +34,10 @@ export default function CoachDetailPage() {
           </div>
           <h1 className="mt-4 font-heading text-2xl font-bold">{coach.name[lang]}</h1>
           <p className="mt-1 font-semibold text-neon">{coach.title[lang]}</p>
-          <a
-            href={waLink(t('coaches.waBook', { name: coach.name[lang] }))}
-            target="_blank"
-            rel="noreferrer"
-            className="btn-neon btn-ripple mt-5 w-full"
-          >
+          <button type="button" onClick={openWaForm} className="btn-neon btn-ripple mt-5 w-full">
             <MessageCircle size={18} />
             {t('coaches.book')}
-          </a>
+          </button>
         </div>
 
         <div className="md:col-span-2">

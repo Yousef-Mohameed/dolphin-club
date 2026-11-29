@@ -1,32 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { FaWhatsapp as MessageCircle } from 'react-icons/fa'
 import { useTranslation } from 'react-i18next'
-import { waLink } from '../lib/wa'
-
-const TOPICS = [
-  { key: 'join', ar: 'الانضمام لأحد البرامج', en: 'Joining a program', msgAr: 'عايز أنضم لأحد البرامج', msgEn: "I'd like to join a program" },
-  { key: 'sub', ar: 'الاشتراكات', en: 'Memberships', msgAr: 'عايز أسأل عن الاشتراكات', msgEn: 'I have a question about memberships' },
-  { key: 'schedule', ar: 'المواعيد', en: 'Schedule', msgAr: 'عايز أعرف المواعيد', msgEn: "I'd like to know the schedule" },
-  { key: 'men', ar: 'حصص الرجال', en: "Men's sessions", msgAr: 'عايز أسأل عن حصص الرجال', msgEn: "I'm asking about the men's sessions" },
-  { key: 'women', ar: 'حصص السيدات', en: "Women's sessions", msgAr: 'عايزة أسأل عن حصص السيدات', msgEn: "I'm asking about the women's sessions" },
-  { key: 'kids', ar: 'حصص الأطفال', en: "Kids' sessions", msgAr: 'عايز أسأل عن حصص الأطفال', msgEn: "I'm asking about the kids' sessions" },
-  { key: 'other', ar: 'سؤال آخر', en: 'Something else', msgAr: 'عندي سؤال', msgEn: 'I have a question' },
-] as const
+import { WA_FORM_EVENT } from '../lib/waForm'
+import { TOPICS, openWhatsApp, type TopicKey } from '../lib/waTopics'
 
 export default function WhatsAppFloat() {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const [open, setOpen] = useState(false)
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]['key']>('join')
+  const [topic, setTopic] = useState<TopicKey>('join')
   const [name, setName] = useState('')
 
+  useEffect(() => {
+    const show = () => setOpen(true)
+    window.addEventListener(WA_FORM_EVENT, show)
+    return () => window.removeEventListener(WA_FORM_EVENT, show)
+  }, [])
+
   const send = () => {
-    const tp = TOPICS.find((x) => x.key === topic)!
-    const n = name.trim()
-    const text = ar
-      ? `أهلاً دولفين! ${n ? `أنا ${n}. ` : ''}${tp.msgAr}.`
-      : `Hello Dolphin! ${n ? `I'm ${n}. ` : ''}${tp.msgEn}.`
-    window.open(waLink(text), '_blank', 'noopener')
+    openWhatsApp(topic, name, ar)
     setOpen(false)
   }
 

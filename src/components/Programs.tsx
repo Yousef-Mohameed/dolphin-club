@@ -25,7 +25,7 @@ export default function Programs() {
       <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {programs.map((p, i) => (
           <Reveal key={p.key} delay={i * 110}>
-            <div className="glow-card sweep group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8">
+            <div id={p.key} className="glow-card sweep group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-3 end-5 font-heading text-7xl font-black text-neon/10 transition-colors duration-300 group-hover:text-neon/20"

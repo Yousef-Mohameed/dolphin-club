@@ -22,10 +22,26 @@ const ContactPage = lazy(() => import('./pages/ContactPage'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+    // Deep link like /programs#advanced: wait for the lazy page to render, then scroll to it.
+    let tries = 0
+    const id = decodeURIComponent(hash.slice(1))
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(id)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        window.clearInterval(timer)
+      } else if (++tries > 30) {
+        window.clearInterval(timer)
+      }
+    }, 100)
+    return () => window.clearInterval(timer)
+  }, [pathname, hash])
   return null
 }
 

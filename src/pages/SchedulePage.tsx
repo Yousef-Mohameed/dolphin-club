@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import ScheduleWidget from '../components/ScheduleWidget'
 import { Reveal } from '../lib/reveal'
@@ -27,7 +28,14 @@ export default function SchedulePage() {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
   const sessions: Session[] = SESSIONS
-  const [active, setActive] = useState<Key>('men')
+  const [params] = useSearchParams()
+  const wanted = params.get('group')
+  const fromUrl: Key | null = wanted === 'men' || wanted === 'women' || wanted === 'kids' ? wanted : null
+  const [active, setActive] = useState<Key>(fromUrl ?? 'men')
+  // /schedule?group=women opens the women tab (also when the link changes while on the page)
+  useEffect(() => {
+    if (fromUrl) setActive(fromUrl)
+  }, [fromUrl])
   useSEO({ title: t('seo.scheduleTitle'), description: t('seo.scheduleDesc') })
 
 
