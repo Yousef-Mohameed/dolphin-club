@@ -1,0 +1,114 @@
+import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
+import { FaWhatsapp } from 'react-icons/fa'
+import { LuClock, LuUsers, LuGraduationCap, LuChevronDown } from 'react-icons/lu'
+import Waves from './Waves'
+import RippleLayer from './RippleLayer'
+import { waLink } from '../lib/wa'
+
+const trustIcons = [LuClock, LuUsers, LuGraduationCap] as const
+
+// The hero photo lives in src/assets. Any name starting with "hero-swimmer"
+// works (jpg, jpeg, png, webp), so a stray ".jpg.jpeg" can't break the page.
+const heroFiles = import.meta.glob('../assets/hero-swimmer*.{jpg,jpeg,png,webp}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+}) as Record<string, string>
+
+const swimmerSrc = Object.values(heroFiles)[0]
+
+function StaggeredWords({ text, base, gradient = false }: { text: string; base: number; gradient?: boolean }) {
+  return (
+    <>
+      {text.split(' ').map((word, i) => (
+        <span
+          key={i}
+          className={`rise ${gradient ? 'text-gradient' : ''}`}
+          style={{ animationDelay: `${base + i * 110}ms` }}
+        >
+          {word}
+          {i < text.split(' ').length - 1 ? '\u00A0' : ''}
+        </span>
+      ))}
+    </>
+  )
+}
+
+export default function Hero() {
+  const { t } = useTranslation()
+
+  return (
+    <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+      {/* backdrop: the swimmer photo. Flipped in English so the swimmer sits on the right
+          and the text on the left; in Arabic it stays as is (swimmer left, text right). */}
+      <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+        <div className="hero-zoom absolute inset-0">
+          {swimmerSrc && (
+            <img
+              src={swimmerSrc}
+              alt=""
+              className="size-full object-cover object-[30%_50%] ltr:-scale-x-100"
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+            />
+          )}
+        </div>
+        <div className="hero-scrim absolute inset-0" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-28 pt-28 lg:pt-24">
+        <div className="max-w-2xl">
+          <p className="inline-flex items-center gap-2.5 rounded-full border border-neon/40 bg-neon/10 px-4 py-1.5 text-sm font-bold text-neon backdrop-blur-sm">
+            <span className="live-dot" />
+            {t('hero.badge')}
+          </p>
+          <h1 className="mt-6 font-heading text-[2.9rem] font-black leading-[1.04] text-glow sm:text-6xl lg:text-7xl">
+            <StaggeredWords text={t('hero.title1')} base={150} />
+            <br />
+            <StaggeredWords text={t('hero.title2')} base={420} gradient />
+          </h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">{t('hero.subtitle')}</p>
+          <div className="mt-9 flex flex-wrap gap-4">
+            <a
+              href={waLink(t('hero.waMsg'))}
+              target="_blank"
+              rel="noreferrer"
+              className="btn-neon btn-ripple"
+            >
+              <FaWhatsapp size={20} />
+              {t('hero.ctaWhatsapp')}
+            </a>
+            <Link to="/programs" className="btn-ghost btn-ripple">
+              {t('hero.ctaPrograms')}
+            </Link>
+          </div>
+          <div className="mt-9 flex flex-wrap gap-3">
+            {trustIcons.map((Icon, i) => (
+              <span
+                key={i}
+                className="inline-flex items-center gap-2 rounded-full border border-line/60 bg-card/50 px-4 py-2 text-sm font-semibold text-muted backdrop-blur-md"
+              >
+                <Icon size={16} className="shrink-0 text-neon" />
+                {t(`hero.trust.${i}`)}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* scroll cue */}
+      <a
+        href="#programs"
+        aria-label={t('hero.scroll')}
+        className="scroll-cue absolute bottom-36 left-1/2 z-20 hidden -translate-x-1/2 text-neon/80 md:block"
+      >
+        <LuChevronDown size={30} />
+      </a>
+
+      <RippleLayer />
+      <Waves height={130} />
+    </section>
+  )
+}

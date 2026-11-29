@@ -1,0 +1,331 @@
+{
+  "brand": "Dolphin",
+  "nav": {
+    "home": "Home",
+    "programs": "Programs",
+    "coaches": "Coaches",
+    "schedule": "Schedule",
+    "membership": "Membership",
+    "honors": "Honors",
+    "gallery": "Gallery",
+    "events": "Events",
+    "blog": "Blog",
+    "about": "About",
+    "contact": "Contact", 
+    "join": "Join now",
+    "menu": "Open menu",
+    "close": "Close menu"
+  },
+  "theme": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
+  },
+  "hero": {
+    "badge": "Benha's first fully integrated swimming pool",
+    "title1": "We Build the",
+    "title2": "Champions of the Future",
+    "subtitle": "Swimming lessons from zero for every age - babies, kids and adults - with dedicated hours for women and men, coached by Benha University sports-science professors.",
+    "ctaWhatsapp": "Book on WhatsApp",
+    "ctaPrograms": "View Programs",
+    "waMsg": "Hello Dolphin! I would like to book a swimming session.",
+    "trust": [
+      "Open every day",
+      "22K+ followers on Facebook",
+      "Benha University sports-science staff"
+    ],
+    "altKids": "Kids learning to swim at Dolphin Benha",
+    "altSwim": "Freestyle swimmer training at Dolphin Benha",
+    "ctaTrial": "Book a Free Trial",
+    "ring": "DOLPHIN • SWIMMING POOL • BENHA • ",
+    "scroll": "Scroll down"
+  },
+  "wa": {
+    "prefill": "Hello Dolphin! I would like to ask about your swimming programs.",
+    "aria": "Chat with us on WhatsApp"
+  },
+  "trial": {
+    "title": "Book a Free Trial",
+    "name": "Name",
+    "namePh": "Your full name",
+    "phone": "Phone (WhatsApp)",
+    "age": "Age",
+    "program": "Program",
+    "programPh": "Choose a program",
+    "submit": "Book now",
+    "hint": "Takes under 30 seconds. We confirm on WhatsApp.",
+    "successTitle": "You are almost in!",
+    "successText": "One tap left: send your booking on WhatsApp and we will confirm your session.",
+    "confirmWa": "Confirm on WhatsApp",
+    "waMessage": "Hello Dolphin! I want to book a free trial. Name: {{name}}, Phone: {{phone}}, Age: {{age}}, Program: {{program}}",
+    "err": {
+      "name": "Please enter your name",
+      "phone": "Enter a valid phone number",
+      "age": "Age must be between 3 and 90",
+      "program": "Please choose a program"
+    }
+  },
+  "stats": {
+    "swimmers": "Member swimmers",
+    "champions": "Championship medalists",
+    "coaches": "Certified coaches",
+    "years": "Years of experience"
+  },
+  "programs": {
+    "title": "Programs",
+    "cta": "Book this program",
+    "kids": {
+      "name": "Kids Learn-to-Swim",
+      "desc": "From 4 to 10 years. Safety, confidence and fun in the water."
+    },
+    "competitive": {
+      "name": "Competitive Team",
+      "desc": "Intensive training for meets and championships."
+    },
+    "adults": {
+      "name": "Adults Fitness",
+      "desc": "Swimming for fitness, technique and weight loss."
+    },
+    "eyebrow": "Our programs"
+  },
+  "quiz": {
+    "title": "What kind of swimmer are you?",
+    "subtitle": "3 quick questions and we point you to the right program.",
+    "progress": "Question {{n}} of {{total}}",
+    "q": {
+      "goal": "What is your main goal?",
+      "age": "How old is the swimmer?",
+      "level": "What is the current level?"
+    },
+    "a": {
+      "learn": "Learn to swim from zero",
+      "compete": "Compete and win medals",
+      "fitness": "Fitness and health",
+      "child": "4 - 10 years",
+      "teen": "11 - 17 years",
+      "adult": "18+ years",
+      "beginner": "Beginner (new to the pool)",
+      "intermediate": "Intermediate (can swim basics)",
+      "advanced": "Advanced (training regularly)"
+    },
+    "resultLead": "Your perfect program is",
+    "bookNow": "Book a free trial",
+    "retake": "Retake quiz"
+  },
+  "records": {
+    "title": "Speed & Records",
+    "subtitle": "Our numbers speak in seconds.",
+    "stopwatch": "50m freestyle - club record",
+    "sec": "s",
+    "clubLabel": "Set by our competitive team, Nationals 2026",
+    "clubName": "Dolphin record",
+    "nationalName": "National average",
+    "beginnerName": "Average beginner",
+    "note": "Shorter bar = faster time. Our coaches chase every tenth of a second."
+  },
+  "scheduleWidget": {
+    "title": "Live Schedule",
+    "next": "Next session: {{time}} - {{program}}",
+    "spots": "In ~{{hours}}h - {{count}} spots left",
+    "full": "Full",
+    "loading": "Loading schedule...",
+    "fullSchedule": "Full schedule"
+  },
+  "schedulePage": {
+    "title": "Weekly Schedule",
+    "day": "Day",
+    "time": "Time",
+    "program": "Program",
+    "spots": "Spots left",
+    "note": "Schedule updates from a simple file - message us on WhatsApp to reserve your spot."
+  },
+  "champions": {
+    "title": "Our Champions",
+    "ofMonth": "Swimmer of the Month"
+  },
+  "honors": {
+    "title": "Honor Board",
+    "subtitle": "Every medal has a name. Filter by year.",
+    "all": "All years"
+  },
+  "coaches": {
+    "title": "Meet the Coaches",
+    "subtitle": "Certified, experienced, and in the water with you.",
+    "more": "View profile",
+    "back": "All coaches",
+    "book": "Book with this coach",
+    "specialties": "Specialties",
+    "achievements": "Achievements",
+    "waBook": "Hello Dolphin! I would like to book a session with {{name}}."
+  },
+  "gallery": {
+    "title": "From the Pool",
+    "subtitle": "Short clips from training and events. Tap to watch with sound."
+  },
+  "testimonials": {
+    "title": "Members' Stories",
+    "subtitle": "Real swimmers, real progress - in their own words."
+  },
+  "calc": {
+    "title": "Plan Calculator",
+    "subtitle": "Age, level and goal in - a weekly plan and price out.",
+    "age": "Age",
+    "level": "Level",
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "goal": "Goal",
+    "goals": {
+      "learn": "Learn to swim",
+      "fitness": "Fitness",
+      "competition": "Competition"
+    },
+    "sessions": "{{count}} sessions per week",
+    "focus": {
+      "kids": "Focus: water safety, floating, basic strokes",
+      "competitive": "Focus: speed, endurance, starts and turns",
+      "adults": "Focus: technique, stamina, steady weight loss"
+    },
+    "price": "Approximate price: EGP {{price}} / month",
+    "cta": "Start with a free trial"
+  },
+  "challenge": {
+    "title": "Monthly Challenge: 10 km",
+    "subtitle": "Swim 10 kilometers this month, collect points and badges. Saved on your device.",
+    "join": "Join the challenge",
+    "km": "km",
+    "points": "points",
+    "logPh": "Meters today",
+    "logBtn": "Log",
+    "badge25": "2.5 km",
+    "badge50": "5 km",
+    "badge75": "7.5 km",
+    "badge100": "10 km finisher",
+    "done": "Challenge complete! Show this at the front desk."
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hrs",
+    "mins": "min",
+    "secs": "sec"
+  },
+  "events": {
+    "title": "Events & Championships",
+    "subtitle": "Next races and club days. Register your spot.",
+    "counts": "Starts in",
+    "regTitle": "Register for an event",
+    "name": "Full name",
+    "phone": "Phone (WhatsApp)",
+    "pick": "Choose event",
+    "register": "Register via WhatsApp",
+    "waMessage": "Hello Dolphin! I want to register for {{event}}. Name: {{name}}, Phone: {{phone}}"
+  },
+  "blog": {
+    "title": "The Swim Blog",
+    "subtitle": "Technique, nutrition and injury prevention.",
+    "back": "All articles",
+    "ctaText": "Ready to try it in the water?"
+  },
+  "about": {
+    "title": "About Dolphin",
+    "body": "Dolphin is the first fully integrated swimming pool in Benha - a place where every swimmer, from first-timer to competitor, gets professional coaching in the water. One pool, one family, and one goal: we build the champion of the future."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "wa": "Message us on WhatsApp"
+  },
+  "membership": {
+    "title": "Membership",
+    "subtitle": "Simple prices, no hidden fees. Every plan starts with a free trial.",
+    "popular": "Most popular",
+    "egp": "EGP",
+    "cta": "Subscribe",
+    "note": "Prices are placeholders - final pricing is confirmed on WhatsApp.",
+    "monthly": {
+      "name": "Monthly",
+      "features": [
+        "2 sessions per week",
+        "1 month access",
+        "Free trial session"
+      ]
+    },
+    "quarterly": {
+      "name": "3 Months",
+      "features": [
+        "3 sessions per week",
+        "3 months access",
+        "Free trial session",
+        "Progress report"
+      ]
+    },
+    "yearly": {
+      "name": "Yearly",
+      "features": [
+        "Unlimited sessions",
+        "Full year access",
+        "Competition entry covered",
+        "Personal coach follow-up"
+      ]
+    }
+  },
+  "seo": {
+    "homeTitle": "Dolphin Swimming Club | Book a Free Trial",
+    "homeDesc": "Professional swimming coaching for kids and adults. Programs, champions, schedule and free trial booking.",
+    "programsTitle": "Programs | Dolphin",
+    "programsDesc": "Kids learn-to-swim, competitive team and adults fitness programs.",
+    "coachesTitle": "Coaches | Dolphin",
+    "coachesDesc": "Meet our certified swimming coaches and book with your favorite.",
+    "scheduleTitle": "Schedule | Dolphin",
+    "scheduleDesc": "Live weekly schedule and available spots.",
+    "membershipTitle": "Membership | Dolphin",
+    "membershipDesc": "Monthly, quarterly and yearly membership plans.",
+    "honorsTitle": "Honor Board | Dolphin",
+    "honorsDesc": "Our medalists and champions by year.",
+    "galleryTitle": "Gallery | Dolphin",
+    "galleryDesc": "Short videos from training, events and member stories.",
+    "eventsTitle": "Events | Dolphin",
+    "eventsDesc": "Upcoming championships and club events with registration.",
+    "blogTitle": "Blog | Dolphin",
+    "blogDesc": "Swimming technique, nutrition and injury-prevention articles.",
+    "aboutTitle": "About | Dolphin",
+    "aboutDesc": "The story of Dolphin swimming club.",
+    "contactTitle": "Contact | Dolphin",
+    "contactDesc": "Reach Dolphin on WhatsApp, phone or visit us."
+  },
+  "notFound": {
+    "text": "This page does not exist.",
+    "back": "Back to home"
+  },
+  "footer": {
+    "tagline": "Swimming club for kids and adults. Dive in.",
+    "linksTitle": "Quick links",
+    "contactTitle": "Contact",
+    "rights": "All rights reserved."
+  },
+  "voices": {
+    "title": "What Our Swimmers' Families Say",
+    "subtitle": "Real comments from our Facebook page",
+    "source": "Facebook comment",
+    "v1": {
+      "text": "The best kids' swimming coach, honestly - and he encourages the adults too."
+    },
+    "v2": {
+      "text": "The purity of the water and the cleanliness of the facilities are the true mirror of this place's success. Thanks to the unsung heroes who work quietly and meticulously."
+    },
+    "v3": {
+      "text": "Beautiful place and very respectful people."
+    }
+  },
+  "marquee": [
+    "Learn to Swim",
+    "Competitive Team",
+    "Adults Fitness",
+    "Women-only Hours",
+    "Babies & Kids",
+    "Benha University Coaches"
+  ],
+  "a11y": {
+    "skip": "Skip to content"
+  }
+}
