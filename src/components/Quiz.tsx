@@ -4,44 +4,44 @@ import { LuWaves as WavesIcon, LuRotateCcw as RotateCcw } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
 import { useTrial } from './TrialProvider'
 
-// 3 questions x 3 answers; each answer scores kids/competitive/adults.
+// 3 questions x 3 answers; each answer scores beginner/advanced/fitness.
 const QUESTIONS = [
   {
     key: 'goal',
     options: [
-      { key: 'learn', score: { kids: 2, adults: 1, competitive: 0 } },
-      { key: 'compete', score: { kids: 0, adults: 0, competitive: 3 } },
-      { key: 'fitness', score: { kids: 0, adults: 3, competitive: 0 } },
+      { key: 'learn', score: { beginner: 2, fitness: 1, advanced: 0 } },
+      { key: 'compete', score: { beginner: 0, fitness: 0, advanced: 3 } },
+      { key: 'fitness', score: { beginner: 0, fitness: 3, advanced: 0 } },
     ],
   },
   {
     key: 'age',
     options: [
-      { key: 'child', score: { kids: 3, adults: 0, competitive: 1 } },
-      { key: 'teen', score: { kids: 1, adults: 0, competitive: 2 } },
-      { key: 'adult', score: { kids: 0, adults: 3, competitive: 0 } },
+      { key: 'child', score: { beginner: 3, fitness: 0, advanced: 1 } },
+      { key: 'teen', score: { beginner: 1, fitness: 0, advanced: 2 } },
+      { key: 'adult', score: { beginner: 0, fitness: 3, advanced: 0 } },
     ],
   },
   {
     key: 'level',
     options: [
-      { key: 'beginner', score: { kids: 2, adults: 2, competitive: 0 } },
-      { key: 'intermediate', score: { kids: 1, adults: 1, competitive: 1 } },
-      { key: 'advanced', score: { kids: 0, adults: 0, competitive: 3 } },
+      { key: 'beginner', score: { beginner: 2, fitness: 2, advanced: 0 } },
+      { key: 'intermediate', score: { beginner: 1, fitness: 1, advanced: 1 } },
+      { key: 'advanced', score: { beginner: 0, fitness: 0, advanced: 3 } },
     ],
   },
 ] as const
 
-type Program = 'kids' | 'competitive' | 'adults'
+type Program = 'beginner' | 'advanced' | 'fitness'
 
 export default function Quiz() {
   const { t } = useTranslation()
   const { openTrial } = useTrial()
   const [step, setStep] = useState(0)
   const [scores, setScores] = useState<Record<Program, number>>({
-    kids: 0,
-    competitive: 0,
-    adults: 0,
+    beginner: 0,
+    advanced: 0,
+    fitness: 0,
   })
 
   const result: Program | null = useMemo(() => {
@@ -53,16 +53,16 @@ export default function Quiz() {
 
   const answer = (score: Record<Program, number>) => {
     setScores((s) => ({
-      kids: s.kids + score.kids,
-      competitive: s.competitive + score.competitive,
-      adults: s.adults + score.adults,
+      beginner: s.beginner + score.beginner,
+      advanced: s.advanced + score.advanced,
+      fitness: s.fitness + score.fitness,
     }))
     setStep((v) => v + 1)
   }
 
   const reset = () => {
     setStep(0)
-    setScores({ kids: 0, competitive: 0, adults: 0 })
+    setScores({ beginner: 0, advanced: 0, fitness: 0 })
   }
 
   return (

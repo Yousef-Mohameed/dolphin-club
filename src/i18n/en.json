@@ -171,19 +171,37 @@
   },
   "scheduleWidget": {
     "title": "Live Schedule",
-    "next": "Next session: {{time}} - {{program}}",
-    "spots": "In ~{{hours}}h - {{count}} spots left",
-    "full": "Full",
+    "next": "Next session: {{time}} - {{group}}",
     "loading": "Loading schedule...",
     "fullSchedule": "Full schedule"
   },
   "schedulePage": {
-    "title": "Weekly Schedule",
+    "title": "Dolphin Club schedule",
     "day": "Day",
-    "time": "Time",
-    "program": "Program",
-    "spots": "Spots left",
-    "note": "Schedule updates from a simple file - message us on WhatsApp to reserve your spot."
+    "morning": "Morning",
+    "afternoon": "Afternoon",
+    "evening": "Evening",
+    "note": "Message us on WhatsApp to reserve your spot.",
+    "groups": {
+      "kids": "Kids",
+      "kidsSchools": "Kids and swim schools",
+      "women": "Women",
+      "men": "Men"
+    },
+    "sections": {
+      "kids": "Kids",
+      "women": "Women",
+      "men": "Men"
+    },
+    "times": "Time",
+    "schoolTag": "Swim schools",
+    "none": "No sessions",
+    "parts": {
+      "morning": "AM",
+      "noon": "noon",
+      "afternoon": "PM",
+      "evening": "PM"
+    }
   },
   "champions": {
     "title": "Our Champions",

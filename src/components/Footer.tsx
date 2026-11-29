@@ -1,7 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuPhone as Phone, LuMapPin as MapPin, LuClock as Clock } from 'react-icons/lu'
-import DolphinIcon from './DolphinIcon'
 import { CLUB } from '../config'
 
 export default function Footer() {
@@ -12,10 +11,11 @@ export default function Footer() {
     <footer className="border-t border-line/40 bg-navy-1 px-6 py-12 text-muted [data-theme=light_&]:bg-bg2">
       <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2 font-heading text-2xl font-bold text-neon text-glow">
-            <DolphinIcon size={30} />
-            {t('brand')}
-          </div>
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt={t('brand')}
+            className="h-10 w-auto drop-shadow-[0_0_10px_rgba(31,224,255,0.45)]"
+          />
           <p className="mt-3 max-w-xs">{t('footer.tagline')}</p>
         </div>
 

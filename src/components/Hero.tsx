@@ -8,7 +8,7 @@ import { waLink } from '../lib/wa'
 
 const trustIcons = [LuClock, LuUsers, LuGraduationCap] as const
 
-// The hero photo lives in src/assets. Any name starting with "hero-pro"
+// The hero photo lives in src/assets. Any name starting with "hero-swimmer"
 // works (jpg, jpeg, png, webp), so a stray ".jpg.jpeg" can't break the page.
 const heroFiles = import.meta.glob('../assets/hero-pro*.{jpg,jpeg,png,webp}', {
   eager: true,

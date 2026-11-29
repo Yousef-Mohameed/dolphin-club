@@ -1,12 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import { LuBaby as Baby, LuTrophy as Trophy, LuDumbbell as Dumbbell } from 'react-icons/lu'
+import { LuWaves as Waves, LuActivity as Activity, LuFlame as Flame, LuTrophy as Trophy } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
 import { useTrial } from './TrialProvider'
 
 const programs = [
-  { key: 'kids', icon: Baby },
-  { key: 'competitive', icon: Trophy },
-  { key: 'adults', icon: Dumbbell },
+  { key: 'beginner', icon: Waves },
+  { key: 'intermediate', icon: Activity },
+  { key: 'fitness', icon: Flame },
+  { key: 'advanced', icon: Trophy },
 ] as const
 
 export default function Programs() {
@@ -21,7 +22,7 @@ export default function Programs() {
           {t('programs.title')}
         </h2>
       </Reveal>
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
+      <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
         {programs.map((p, i) => (
           <Reveal key={p.key} delay={i * 110}>
             <div className="glow-card sweep group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card p-8">
@@ -37,7 +38,11 @@ export default function Programs() {
               <h3 className="mt-4 font-heading text-2xl font-bold text-neon">
                 {t(`programs.${p.key}.name`)}
               </h3>
-              <p className="mt-3 flex-1 text-muted">{t(`programs.${p.key}.desc`)}</p>
+              <p className="mt-3 text-muted">{t(`programs.${p.key}.goal`)}</p>
+              <p className="mt-4 flex-1 text-sm font-semibold text-text">
+                <span className="text-neon">{t('programs.freqLabel')}: </span>
+                {t(`programs.${p.key}.freq`)}
+              </p>
               <button
                 onClick={() => openTrial(p.key)}
                 className="btn-ghost btn-ripple mt-6 self-start"

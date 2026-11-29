@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuMenu as Menu, LuX as X } from 'react-icons/lu'
 import LanguageToggle from './LanguageToggle'
@@ -30,6 +30,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [progress, setProgress] = useState(0)
   const { openTrial } = useTrial()
+  const { pathname } = useLocation()
   const close = () => setOpen(false)
 
   useEffect(() => {
@@ -53,7 +54,11 @@ export default function Navbar() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
         <Link
           to="/"
-          onClick={close}
+          onClick={() => {
+            close()
+            // already on the home page: refresh it; anywhere else: go to home (Link does that)
+            if (pathname === '/') window.location.reload()
+          }}
           aria-label={t('brand')}
           className="flex items-center"
         >

@@ -18,7 +18,7 @@ const schema = z.object({
 })
 type FormData = z.infer<typeof schema>
 
-const PROGRAMS = ['kids', 'competitive', 'adults'] as const
+const PROGRAMS = ['beginner', 'intermediate', 'fitness', 'advanced'] as const
 
 export default function TrialModal({
   program,

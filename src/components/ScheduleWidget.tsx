@@ -3,18 +3,15 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuCalendarClock as CalendarClock } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
+import { loadSessions, type Session } from '../lib/schedule'
 
-type Session = { day: number; time: string; program: string; spotsLeft: number }
 
 export default function ScheduleWidget() {
   const { t, i18n } = useTranslation()
   const [sessions, setSessions] = useState<Session[]>([])
 
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/schedule.json`)
-      .then((r) => r.json())
-      .then((d) => setSessions(d.sessions ?? []))
-      .catch(() => setSessions([]))
+    loadSessions().then(setSessions)
   }, [])
 
   const next = useMemo(() => {
@@ -24,7 +21,7 @@ export default function ScheduleWidget() {
       for (let add = 0; add < 8; add++) {
         const d = new Date(now)
         d.setDate(d.getDate() + ((s.day - d.getDay() + 7) % 7) + add)
-        const [h, m] = s.time.split(':').map(Number)
+        const [h, m] = s.start.split(':').map(Number)
         d.setHours(h, m, 0, 0)
         if (d <= now) continue
         if (!best || d < best.at) best = { s, at: d }
@@ -41,10 +38,6 @@ export default function ScheduleWidget() {
       minute: '2-digit',
     }).format(d)
 
-  const hoursLeft = next
-    ? Math.max(1, Math.round((next.at.getTime() - Date.now()) / 3.6e6))
-    : 0
-
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
       <Reveal>
@@ -58,13 +51,8 @@ export default function ScheduleWidget() {
               <p className="mt-2 text-lg">
                 {t('scheduleWidget.next', {
                   time: fmt(next.at),
-                  program: t(`programs.${next.s.program}.name`),
+                  group: t(`schedulePage.groups.${next.s.group}`),
                 })}
-              </p>
-              <p className={`mt-1 font-semibold ${next.s.spotsLeft === 0 ? 'text-red-400' : 'text-neon'}`}>
-                {next.s.spotsLeft === 0
-                  ? t('scheduleWidget.full')
-                  : t('scheduleWidget.spots', { hours: hoursLeft, count: next.s.spotsLeft })}
               </p>
             </div>
           ) : (
