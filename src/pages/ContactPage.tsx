@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { LuMapPin as MapPin, LuPhone as Phone, LuClock as Clock } from 'react-icons/lu'
-import { FaFacebookF } from 'react-icons/fa'
+import { FaFacebookF, FaTiktok } from 'react-icons/fa'
 import { CLUB } from '../config'
 import WhatsAppForm from '../components/WhatsAppForm'
 import { Reveal } from '../lib/reveal'
@@ -37,6 +37,10 @@ export default function ContactPage() {
               <a href={CLUB.facebook} target="_blank" rel="noreferrer" className="btn-ghost btn-ripple">
                 <FaFacebookF size={16} />
                 {ar ? 'صفحتنا على فيسبوك' : 'Our Facebook page'}
+              </a>
+              <a href={CLUB.tiktok} target="_blank" rel="noreferrer" className="btn-ghost btn-ripple">
+                <FaTiktok size={16} />
+                {ar ? 'تيك توك' : 'TikTok'}
               </a>
               <button onClick={() => openTrial()} className="btn-ghost btn-ripple">
                 {t('hero.ctaTrial')}

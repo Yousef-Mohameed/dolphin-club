@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuPhone as Phone, LuMapPin as MapPin, LuClock as Clock } from 'react-icons/lu'
+import { FaFacebookF, FaTiktok } from 'react-icons/fa'
 import { CLUB } from '../config'
 
 export default function Footer() {
@@ -45,6 +46,14 @@ export default function Footer() {
           <p className="flex items-center gap-2">
             <Clock size={16} className="text-neon" /> {CLUB.hours[lang]}
           </p>
+          <div className="mt-3 flex gap-3">
+            <a href={CLUB.facebook} target="_blank" rel="noreferrer" aria-label="Facebook" className="flex size-10 items-center justify-center rounded-full border border-line hover:border-neon hover:text-neon">
+              <FaFacebookF size={16} />
+            </a>
+            <a href={CLUB.tiktok} target="_blank" rel="noreferrer" aria-label="TikTok" className="flex size-10 items-center justify-center rounded-full border border-line hover:border-neon hover:text-neon">
+              <FaTiktok size={16} />
+            </a>
+          </div>
         </div>
       </div>
 
