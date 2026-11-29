@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { LuWaves as Waves, LuActivity as Activity, LuFlame as Flame, LuTrophy as Trophy } from 'react-icons/lu'
+import { LuWaves as Waves, LuActivity as Activity, LuFlame as Flame, LuTrophy as Trophy, LuClock as Clock } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
 import { useTrial } from './TrialProvider'
 
@@ -11,7 +11,7 @@ const programs = [
 ] as const
 
 export default function Programs() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { openTrial } = useTrial()
 
   return (
@@ -38,11 +38,28 @@ export default function Programs() {
               <h3 className="mt-4 font-heading text-2xl font-bold text-neon">
                 {t(`programs.${p.key}.name`)}
               </h3>
-              <p className="mt-3 text-muted">{t(`programs.${p.key}.goal`)}</p>
-              <p className="mt-4 flex-1 text-sm font-semibold text-text">
-                <span className="text-neon">{t('programs.freqLabel')}: </span>
-                {t(`programs.${p.key}.freq`)}
+              {i18n.exists(`programs.${p.key}.desc`) && (
+                <p className="mt-1 text-sm font-semibold text-neon/80">{t(`programs.${p.key}.desc`)}</p>
+              )}
+              <p className="mt-3 text-muted">
+                {p.key !== 'advanced' && (
+                  <span className="font-bold text-text">{t('programs.goalLabel')}: </span>
+                )}
+                {t(`programs.${p.key}.goal`)}
               </p>
+              <div className="mt-auto pt-6">
+                <div className="flex items-center gap-3 border-t border-line/70 pt-5">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-neon/15 text-neon">
+                    <Clock size={20} />
+                  </span>
+                  <div>
+                    <p className="text-xs font-semibold tracking-wide text-muted">{t('programs.freqLabel')}</p>
+                    <p className="text-base font-extrabold leading-snug text-text md:text-lg">
+                      {t(`programs.${p.key}.freq`)}
+                    </p>
+                  </div>
+                </div>
+              </div>
               <button
                 onClick={() => openTrial(p.key)}
                 className="btn-ghost btn-ripple mt-6 self-start"

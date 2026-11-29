@@ -1,18 +1,15 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuCalendarClock as CalendarClock } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
-import { loadSessions, type Session } from '../lib/schedule'
+import { SESSIONS, type Session } from '../lib/schedule'
 
 
 export default function ScheduleWidget() {
   const { t, i18n } = useTranslation()
-  const [sessions, setSessions] = useState<Session[]>([])
+  const sessions: Session[] = SESSIONS
 
-  useEffect(() => {
-    loadSessions().then(setSessions)
-  }, [])
 
   const next = useMemo(() => {
     const now = new Date()
@@ -56,7 +53,7 @@ export default function ScheduleWidget() {
               </p>
             </div>
           ) : (
-            <p className="flex-1 text-muted">{t('scheduleWidget.loading')}</p>
+            <div className="flex-1" />
           )}
           <Link to="/schedule" className="btn-ghost btn-ripple shrink-0">
             {t('scheduleWidget.fullSchedule')}

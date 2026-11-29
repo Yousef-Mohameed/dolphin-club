@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ScheduleWidget from '../components/ScheduleWidget'
 import { Reveal } from '../lib/reveal'
@@ -7,7 +7,7 @@ import {
   GROUP_COLOR,
   GROUP_GLOW,
   GROUP_PILL,
-  loadSessions,
+  SESSIONS,
   partOf,
   rangeDash,
   type Group,
@@ -26,13 +26,10 @@ const SECTIONS: { key: Key; groups: Group[] }[] = [
 export default function SchedulePage() {
   const { t, i18n } = useTranslation()
   const ar = i18n.language === 'ar'
-  const [sessions, setSessions] = useState<Session[]>([])
+  const sessions: Session[] = SESSIONS
   const [active, setActive] = useState<Key>('men')
   useSEO({ title: t('seo.scheduleTitle'), description: t('seo.scheduleDesc') })
 
-  useEffect(() => {
-    loadSessions().then(setSessions)
-  }, [])
 
   const dayFmt = new Intl.DateTimeFormat(ar ? 'ar-EG' : 'en-GB', { weekday: 'long' })
   const dayName = (d: number) => dayFmt.format(new Date(2026, 0, 4 + d)) // Jan 4 2026 is Sunday

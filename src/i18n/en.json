@@ -100,18 +100,16 @@
     },
     "fitness": {
       "name": "Fitness and weight loss",
-      "desc": "Burn calories and tone your body in the water.",
       "goal": "Burn calories, improve heart and blood-vessel fitness and tone the body.",
       "freq": "4 times a week, 45-60 minutes"
     },
     "advanced": {
       "name": "Advanced and competition",
-      "desc": "Training built around the sports season, designed by specialist coaches.",
       "goal": "Designed by specialist coaches around the sports season: general preparation, special preparation, competition and rest.",
       "freq": "4 to 6 times a week, 60-90 minutes"
     },
     "goalLabel": "Goal",
-    "freqLabel": "Training",
+    "freqLabel": "Duration",
     "tips": {
       "title": "Tips for any training program",
       "items": [
