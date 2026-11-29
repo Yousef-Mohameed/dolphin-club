@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LuMenu as Menu, LuX as X } from 'react-icons/lu'
-import DolphinIcon from './DolphinIcon'
 import LanguageToggle from './LanguageToggle'
 import ThemeToggle from './ThemeToggle'
 import { useTrial } from './TrialProvider'
@@ -55,10 +54,14 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={close}
-          className="flex items-center gap-2 font-heading text-xl font-bold text-neon text-glow"
+          aria-label={t('brand')}
+          className="flex items-center"
         >
-          <DolphinIcon size={28} />
-          {t('brand')}
+          <img
+            src={`${import.meta.env.BASE_URL}logo.png`}
+            alt={t('brand')}
+            className="h-9 w-auto drop-shadow-[0_0_10px_rgba(31,224,255,0.45)]"
+          />
         </Link>
 
         <div className="hidden items-center gap-5 xl:flex">

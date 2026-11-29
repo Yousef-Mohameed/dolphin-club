@@ -11,7 +11,7 @@
     "events": "Events",
     "blog": "Blog",
     "about": "About",
-    "contact": "Contact", 
+    "contact": "Contact",
     "join": "Join now",
     "menu": "Open menu",
     "close": "Close menu"
@@ -85,7 +85,54 @@
       "name": "Adults Fitness",
       "desc": "Swimming for fitness, technique and weight loss."
     },
-    "eyebrow": "Our programs"
+    "eyebrow": "Our programs",
+    "beginner": {
+      "name": "Beginners",
+      "desc": "Water basics and getting over the fear of water.",
+      "goal": "Get used to the water, learn floating, breath control and the basic leg kick.",
+      "freq": "Twice a week, 45-60 minutes per session"
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "desc": "Better technique and more endurance.",
+      "goal": "Master the four strokes (freestyle, backstroke, breaststroke, butterfly) and swim longer distances without tiring quickly.",
+      "freq": "3 to 4 times a week, 45-60 minutes"
+    },
+    "fitness": {
+      "name": "Fitness and weight loss",
+      "desc": "Burn calories and tone your body in the water.",
+      "goal": "Burn calories, improve heart and blood-vessel fitness and tone the body.",
+      "freq": "4 times a week, 45-60 minutes"
+    },
+    "advanced": {
+      "name": "Advanced and competition",
+      "desc": "Training built around the sports season, designed by specialist coaches.",
+      "goal": "Designed by specialist coaches around the sports season: general preparation, special preparation, competition and rest.",
+      "freq": "4 to 6 times a week, 60-90 minutes"
+    },
+    "goalLabel": "Goal",
+    "freqLabel": "Training",
+    "tips": {
+      "title": "Tips for any training program",
+      "items": [
+        {
+          "h": "Consistency",
+          "t": "Swimming depends on the feel of the water. Long breaks reduce movement efficiency."
+        },
+        {
+          "h": "Technique before speed",
+          "t": "Swimming with wrong technique burns a lot of energy and causes injuries, especially in the shoulder."
+        },
+        {
+          "h": "Hydration",
+          "t": "Drink water regularly during training. You lose fluids in the pool without noticing sweat."
+        },
+        {
+          "h": "Helpful gear",
+          "t": "Use comfortable goggles, a kickboard and a pull buoy to strengthen the upper body."
+        }
+      ]
+    }
   },
   "quiz": {
     "title": "What kind of swimmer are you?",

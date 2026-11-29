@@ -17,7 +17,7 @@ export default function PlanCalculator() {
   const plan = useMemo(() => {
     const a = parseInt(age, 10)
     if (!a || a < 3 || a > 90) return null
-    const program: string = a <= 10 ? 'kids' : goal === 'competition' ? 'competitive' : 'adults'
+    const program: string = a <= 10 ? 'beginner' : goal === 'competition' ? 'advanced' : 'fitness'
     const sessions =
       goal === 'competition' ? (level === 'advanced' ? 6 : 5) : goal === 'fitness' ? 3 : 2
     const monthly = goal === 'competition' ? 1400 : sessions === 3 ? 1100 : 800

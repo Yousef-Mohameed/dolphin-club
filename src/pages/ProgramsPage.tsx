@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Programs from '../components/Programs'
+import Tips from '../components/Tips'
 import { useSEO } from '../lib/seo'
 
 export default function ProgramsPage() {
@@ -8,6 +9,7 @@ export default function ProgramsPage() {
   return (
     <main className="pt-6">
       <Programs />
+      <Tips />
     </main>
   )
 }
