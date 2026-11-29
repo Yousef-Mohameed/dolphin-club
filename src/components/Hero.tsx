@@ -5,6 +5,9 @@ import { LuClock, LuUsers, LuGraduationCap, LuChevronDown } from 'react-icons/lu
 import Waves from './Waves'
 import RippleLayer from './RippleLayer'
 import { openWaForm } from '../lib/waForm'
+import { useRef } from 'react'
+import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react'
+import CuteDolphin from './CuteDolphin'
 import { CLUB } from '../config'
 
 const trustIcons = [LuClock, LuUsers, LuGraduationCap] as const
@@ -38,13 +41,28 @@ function StaggeredWords({ text, base, gradient = false }: { text: string; base: 
 
 export default function Hero() {
   const { t } = useTranslation()
+  const ref = useRef<HTMLElement>(null)
+  const reduce = useReducedMotion()
+  // 0 at the top of the page, 1 when the hero has scrolled out of view.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.25])
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '12%'])
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -90])
+  const textOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0])
+  const wavesY = useTransform(scrollYProgress, [0, 1], [0, 50])
+  // The dolphin leaps across in an arc while scrolling.
+  const dX = useTransform(scrollYProgress, [0.05, 0.9], ['-15vw', '105vw'])
+  const dY = useTransform(scrollYProgress, [0.05, 0.3, 0.5, 0.7, 0.9], [90, -40, -150, -40, 90])
+  const dRot = useTransform(scrollYProgress, [0.05, 0.3, 0.5, 0.7, 0.9], [-40, -25, 0, 25, 40])
+  const dOpacity = useTransform(scrollYProgress, [0, 0.06, 0.85, 0.95], [0, 1, 1, 0])
+  const on = !reduce
 
   return (
-    <section className="relative flex min-h-[100svh] items-center overflow-hidden">
+    <section ref={ref} className="relative flex min-h-[100svh] items-center overflow-hidden">
       {/* backdrop: the swimmer photo. Flipped in English so the swimmer sits on the right
           and the text on the left; in Arabic it stays as is (swimmer left, text right). */}
       <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
-        <div className="hero-zoom absolute inset-0">
+        <motion.div className="hero-zoom absolute inset-0" style={on ? { scale: bgScale, y: bgY } : undefined}>
           {swimmerSrc && (
             <img
               src={swimmerSrc}
@@ -55,11 +73,11 @@ export default function Hero() {
               decoding="async"
             />
           )}
-        </div>
+        </motion.div>
         <div className="hero-scrim absolute inset-0" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-28 pt-28 lg:pt-24">
+      <motion.div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-28 pt-28 lg:pt-24" style={on ? { y: textY, opacity: textOpacity } : undefined}>
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2.5 rounded-full border border-neon/40 bg-neon/10 px-4 py-1.5 text-sm font-bold text-neon backdrop-blur-sm">
             <span className="live-dot" />
@@ -103,7 +121,13 @@ export default function Hero() {
             })}
           </div>
         </div>
-      </div>
+      </motion.div>
+
+      {on && (
+        <motion.div aria-hidden="true" className="pointer-events-none absolute bottom-40 left-0 z-20" style={{ x: dX, y: dY, rotate: dRot, opacity: dOpacity }}>
+          <CuteDolphin size={84} />
+        </motion.div>
+      )}
 
       {/* scroll cue */}
       <a
@@ -115,7 +139,9 @@ export default function Hero() {
       </a>
 
       <RippleLayer />
-      <Waves height={130} />
+      <motion.div className="absolute inset-x-0 bottom-0" style={on ? { y: wavesY } : undefined}>
+        <Waves height={130} />
+      </motion.div>
     </section>
   )
 }
