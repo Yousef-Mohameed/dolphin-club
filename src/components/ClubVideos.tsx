@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LuPlay as Play, LuX as X } from 'react-icons/lu'
 import { Reveal } from '../lib/reveal'
+import NavArrows, { useViewerNav } from './NavArrows'
 
 type Clip = { file: string; title: { en: string; ar: string } }
 
@@ -21,12 +22,14 @@ export default function ClubVideos() {
   const ar = i18n.language === 'ar'
   const lang = ar ? 'ar' : 'en'
   const base = `${import.meta.env.BASE_URL}media/clips/`
-  const [open, setOpen] = useState<Clip | null>(null)
+  const [open, setOpen] = useState<number | null>(null)
+  const nav = useViewerNav(clips.length, open ?? 0, ar, setOpen as (i: number) => void, () => setOpen(null), open !== null)
+  const cur = open !== null ? clips[open] : null
   const [first, ...rest] = clips
 
   const Card = ({ c, big = false }: { c: Clip; big?: boolean }) => (
     <button
-      onClick={() => setOpen(c)}
+      onClick={() => setOpen(clips.indexOf(c))}
       aria-label={c.title[lang]}
       className={`glow-card group relative block w-full overflow-hidden rounded-3xl border border-line bg-card text-start ${big ? 'aspect-video md:aspect-[21/9]' : 'aspect-video'}`}
     >
@@ -55,21 +58,23 @@ export default function ClubVideos() {
           ))}
         </div>
       </div>
-      {open && (
-        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-1/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" onClick={() => setOpen(null)}>
+      {cur && (
+        <div className="fixed inset-0 z-[90] flex items-center justify-center bg-navy-1/90 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" onClick={() => setOpen(null)} {...nav.touchProps}>
           <div className="relative w-full max-w-3xl" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setOpen(null)} aria-label="close" className="absolute -top-10 end-0 text-white hover:text-neon"><X size={26} /></button>
             <video
-              src={`${base}${open.file}.mp4`}
-              poster={`${base}${open.file}.jpg`}
+              key={cur.file}
+              src={`${base}${cur.file}.mp4`}
+              poster={`${base}${cur.file}.jpg`}
               controls
               autoPlay
               playsInline
               preload="auto"
               className="mx-auto max-h-[78vh] w-full rounded-2xl border border-neon/40 bg-black shadow-[0_0_50px_rgba(31,224,255,0.25)]"
             />
-            <p className="mt-3 text-center font-semibold text-white">{open.title[lang]}</p>
+            <p className="mt-3 text-center font-semibold text-white">{cur.title[lang]}</p>
           </div>
+          <NavArrows onLeft={nav.left} onRight={nav.right} ar={ar} />
         </div>
       )}
     </section>

@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { LuMapPin as MapPin, LuPhone as Phone, LuClock as Clock } from 'react-icons/lu'
 import { FaFacebookF, FaTiktok } from 'react-icons/fa'
 import { CLUB } from '../config'
+import PaymentMethods from '../components/PaymentMethods'
 import WhatsAppForm from '../components/WhatsAppForm'
 import { Reveal } from '../lib/reveal'
 import { useSEO } from '../lib/seo'
@@ -52,6 +53,7 @@ export default function ContactPage() {
           <WhatsAppForm />
         </Reveal>
       </div>
+      <PaymentMethods />
     </main>
   )
 }

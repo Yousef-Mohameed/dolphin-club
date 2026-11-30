@@ -8,7 +8,6 @@ const items = [
   { file: 'pool-drill.jpg', alt: { en: 'Training on the pool edge', ar: 'تدريب على حافة الحمام' } },
   { file: 'promo-butterfly.jpg', alt: { en: 'Like a butterfly in the water', ar: 'زي الفراشة في المياه' } },
   { file: 'promo-kids.jpg', alt: { en: 'Kids and coaches', ar: 'الأطفال والكباتن' } },
-  { file: 'promo-fitness.jpg', alt: { en: 'Fitness', ar: 'لياقة بدنية' } },
   { file: 'pool-fans.jpg', alt: { en: 'Cheering at the poolside', ar: 'تشجيع على الحمام' } },
   { file: 'team.jpg', alt: { en: 'The coaching team', ar: 'فريق الكباتن' } },
   { file: 'promo-pool.jpg', alt: { en: 'Confidence jump', ar: 'قفزة الثقة' } },

@@ -27,3 +27,12 @@ export const PROMO = {
     ar: 'أهلاً دولفين! عايز أعرف تفاصيل خصم 35% على الاشتراك.',
   },
 } as const
+
+// Payment accounts for transfers. Leave a value as '' until the club gives the real number:
+// an empty value never shows on the site (the card says to ask on WhatsApp instead).
+// Paste the real number between the quotes, e.g. vodafoneCash: '01012345678'.
+export const PAYMENTS = {
+  vodafoneCash: '',
+  etisalatCash: '',
+  instapay: '', // InstaPay address or phone number
+} as const
