@@ -1,4 +1,4 @@
 node_modules
 dist
-App\*
-WhatsApp*
+/WhatsApp Image*
+/WhatsApp Video*

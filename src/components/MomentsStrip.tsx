@@ -5,9 +5,12 @@ import { Link } from 'react-router'
 import { Reveal } from '../lib/reveal'
 
 const items = [
+  { file: 'pool-drill.jpg', alt: { en: 'Training on the pool edge', ar: 'تدريب على حافة الحمام' } },
   { file: 'promo-butterfly.jpg', alt: { en: 'Like a butterfly in the water', ar: 'زي الفراشة في المياه' } },
   { file: 'promo-kids.jpg', alt: { en: 'Kids and coaches', ar: 'الأطفال والكباتن' } },
   { file: 'promo-fitness.jpg', alt: { en: 'Fitness', ar: 'لياقة بدنية' } },
+  { file: 'pool-fans.jpg', alt: { en: 'Cheering at the poolside', ar: 'تشجيع على الحمام' } },
+  { file: 'team.jpg', alt: { en: 'The coaching team', ar: 'فريق الكباتن' } },
   { file: 'promo-pool.jpg', alt: { en: 'Confidence jump', ar: 'قفزة الثقة' } },
 ]
 
@@ -83,13 +86,13 @@ export default function MomentsStrip() {
         ref={ref}
       >
         {items.map((it) => (
-          <div key={it.file} className="glow-card w-[72vw] max-w-[340px] shrink-0 snap-center overflow-hidden rounded-3xl border border-line bg-card md:w-[300px]">
+          <div key={it.file} className="glow-card w-[72vw] max-w-[360px] shrink-0 snap-center overflow-hidden rounded-3xl border border-line bg-card md:w-[400px]">
             <img
               src={`${import.meta.env.BASE_URL}media/photos/${it.file}`}
               alt={it.alt[lang]}
               loading="lazy"
               decoding="async"
-              className="block h-[340px] w-full object-cover md:h-[360px]"
+              className="block h-[360px] w-full object-cover md:h-[440px]"
             />
           </div>
         ))}
