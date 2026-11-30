@@ -8,6 +8,7 @@ import Programs from '../components/Programs'
 import Quiz from '../components/Quiz'
 import ScheduleWidget from '../components/ScheduleWidget'
 import Champions from '../components/Champions'
+import MomentsStrip from '../components/MomentsStrip'
 import { useSEO } from '../lib/seo'
 
 export default function Home() {
@@ -31,6 +32,7 @@ export default function Home() {
       <PromoBanner />
       <Programs />
       {/* RealVoices hidden until the club confirms using commenters' names */}
+      <MomentsStrip />
       <Quiz />
       <ScheduleWidget />
       <Champions />

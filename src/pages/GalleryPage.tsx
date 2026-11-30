@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import ReelsGallery, { type Reel } from '../components/ReelsGallery'
+import ClubVideos from '../components/ClubVideos'
+import ClubPhotos from '../components/ClubPhotos'
 import { useSEO } from '../lib/seo'
 
 const trainingReels: Reel[] = [
@@ -14,6 +16,8 @@ export default function GalleryPage() {
   useSEO({ title: t('seo.galleryTitle'), description: t('seo.galleryDesc') })
   return (
     <main className="pt-6">
+      <ClubVideos />
+      <ClubPhotos />
       <ReelsGallery reels={trainingReels} titleKey="gallery.title" subtitleKey="gallery.subtitle" />
     </main>
   )
