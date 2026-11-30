@@ -34,7 +34,7 @@ export default function SchedulePage() {
   const [active, setActive] = useState<Key>(fromUrl ?? 'men')
   // /schedule?group=women opens the women tab (also when the link changes while on the page)
   useEffect(() => {
-    if (fromUrl) setActive(fromUrl)
+    if (fromUrl) setActive(fromUrl).0
   }, [fromUrl])
   useSEO({ title: t('seo.scheduleTitle'), description: t('seo.scheduleDesc') })
 

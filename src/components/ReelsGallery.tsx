@@ -41,6 +41,7 @@ export default function ReelsGallery({
             >
               <video
                 src={`${base}${r.src}`}
+                poster={`${base}${r.src.replace(".mp4", ".jpg")}`}
                 muted
                 loop
                 playsInline
