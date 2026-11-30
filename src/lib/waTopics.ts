@@ -13,11 +13,12 @@ export const TOPICS = [
 export type TopicKey = (typeof TOPICS)[number]['key']
 
 // Opens WhatsApp (club number) with a prepared message in the site language.
-export function openWhatsApp(topic: TopicKey, name: string, ar: boolean) {
+export function openWhatsApp(topic: TopicKey, name: string, ar: boolean, question = '') {
   const tp = TOPICS.find((x) => x.key === topic)!
   const n = name.trim()
+  const q = topic === 'other' ? question.trim() : ''
   const text = ar
-    ? `أهلاً دولفين! ${n ? `أنا ${n}. ` : ''}${tp.msgAr}.`
-    : `Hello Dolphin! ${n ? `I'm ${n}. ` : ''}${tp.msgEn}.`
+    ? `أهلاً دولفين! ${n ? `أنا ${n}. ` : ''}${q ? `${tp.msgAr}: ${q}` : `${tp.msgAr}.`}`
+    : `Hello Dolphin! ${n ? `I'm ${n}. ` : ''}${q ? `${tp.msgEn}: ${q}` : `${tp.msgEn}.`}`
   window.open(waLink(text), '_blank', 'noopener')
 }
